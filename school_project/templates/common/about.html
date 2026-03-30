@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>About - SchoolApp</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common/style.css') }}">
+</head>
+<body>
+{% include 'common/navbar.html' %}
+<div class="site-wrapper">
+
+    <!-- Banner -->
+    <section class="page-banner">
+        <div class="container">
+            <div class="page-banner-content text-center">
+                <span class="section-badge">About Our School</span>
+                <h1 class="page-title">Building Bright Futures Through Quality Education</h1>
+                <p class="page-text">Learn more about our school, our values, and our commitment to student success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Intro -->
+    <section class="about-main-section section-spacing">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="about-image-wrapper">
+                        <img src="{{ url_for('static', filename='images/common/about-school.jpg') }}" alt="About School" class="img-fluid about-image">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="section-badge">Who We Are</span>
+                    <h2 class="section-title">A School Focused on Academic Excellence and Growth</h2>
+                    <p class="section-text">Our school has been a cornerstone of academic excellence in the community, dedicated to providing students with a strong foundation, disciplined learning, and opportunities for overall development. We nurture curious minds and responsible citizens.</p>
+                    <p class="section-text mt-3">Established with the belief that every child deserves the best education, we combine traditional values with modern teaching methods and smart management tools.</p>
+                    <div class="about-highlights mt-4">
+                        <div class="about-highlight-item"><i class="fa-solid fa-check"></i><span>Student-centred learning environment</span></div>
+                        <div class="about-highlight-item"><i class="fa-solid fa-check"></i><span>Experienced and supportive faculty</span></div>
+                        <div class="about-highlight-item"><i class="fa-solid fa-check"></i><span>Strong academic and disciplinary standards</span></div>
+                        <div class="about-highlight-item"><i class="fa-solid fa-check"></i><span>Modern and organised school management system</span></div>
+                        <div class="about-highlight-item"><i class="fa-solid fa-check"></i><span>Active parent-school communication</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Stats -->
+    <section class="school-stats-section section-spacing light-bg">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-badge">Our Strength</span>
+                <h2 class="section-title">Growing with Excellence</h2>
+                <p class="section-text">Real numbers that reflect the trust of our students, teachers, and families.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="stats-card text-center">
+                        <h3>{{ total_students }}</h3>
+                        <p>Students Enrolled</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="stats-card text-center">
+                        <h3>{{ total_teachers }}</h3>
+                        <p>Qualified Teachers</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="stats-card text-center">
+                        <h3>{{ total_classes }}</h3>
+                        <p>Active Classrooms</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="stats-card text-center">
+                        <h3>100%</h3>
+                        <p>Commitment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vision-mission-section section-spacing">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-badge">Our Purpose</span>
+                <h2 class="section-title">Vision and Mission</h2>
+                <p class="section-text">Our school works with a clear vision and mission to help every student succeed.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-solid fa-eye"></i></div>
+                        <h4>Our Vision</h4>
+                        <p>To be a beacon of academic excellence and character development — creating responsible, confident, and knowledgeable students who are ready to lead and contribute meaningfully to society.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4>Our Mission</h4>
+                        <p>To provide quality education, encourage discipline, and support academic and personal growth through effective teaching, smart school management, and a strong community of learners and educators.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-solid fa-star"></i></div>
+                        <h4>Our Values</h4>
+                        <p>Integrity, excellence, inclusiveness, and innovation guide everything we do — from classroom teaching to administrative decisions and student interactions.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-card-icon"><i class="fa-solid fa-handshake"></i></div>
+                        <h4>Our Commitment</h4>
+                        <p>We are committed to the holistic development of every student — academically, socially, and personally — creating well-rounded individuals prepared for future challenges.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- School Highlights -->
+    <section class="section-spacing light-bg">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-badge">Highlights</span>
+                <h2 class="section-title">What Makes Us Stand Out</h2>
+                <p class="section-text">A track record of results, growth, and a caring community that makes a real difference.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-book-open"></i></div>
+                        <h4>Quality Education</h4>
+                        <p>Strong academic guidance and curriculum delivery for every student.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-users"></i></div>
+                        <h4>Expert Faculty</h4>
+                        <p>Dedicated, qualified teachers focused on student achievement and growth.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-laptop"></i></div>
+                        <h4>Smart Management</h4>
+                        <p>Organised, digital academic and administrative processes for efficiency.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-medal"></i></div>
+                        <h4>Student Growth</h4>
+                        <p>Focus on discipline, confidence, and measurable academic achievement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box text-center">
+                <h2>Discover More About Our School</h2>
+                <p>Explore our faculty, reach out through our contact page, or login to access your account.</p>
+                <a href="{{ url_for('auth_bp.login') }}" class="btn cta-btn">Go to Login</a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'common/footer.html' %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/common/main.js') }}"></script>
+</body>
+</html>

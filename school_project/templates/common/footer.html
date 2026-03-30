@@ -1,0 +1,40 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="footer-box">
+                    <h4>SchoolApp</h4>
+                    <p>
+                        A simple and smart school management system for admin, teachers, and students.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="footer-box">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('common_bp.home') }}">Home</a></li>
+                        <li><a href="{{ url_for('common_bp.about') }}">About</a></li>
+                        <li><a href="{{ url_for('common_bp.faculty') }}">Faculty</a></li>
+                        <li><a href="{{ url_for('common_bp.contact') }}">Contact</a></li>
+                        <li><a href="{{ url_for('auth_bp.login') }}">Login</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="footer-box">
+                    <h4>Contact Info</h4>
+                    <p><i class="fa-solid fa-location-dot me-2"></i>School Address</p>
+                    <p><i class="fa-solid fa-phone me-2"></i>+91 9876543210</p>
+                    <p><i class="fa-solid fa-envelope me-2"></i>school@example.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom text-center">
+            <p class="mb-0">&copy; School Management System. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>

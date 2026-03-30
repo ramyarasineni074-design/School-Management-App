@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SchoolApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/style.css') }}">
+</head>
+<body>
+<div class="admin-layout">
+    {% include 'admin/sidebar.html' %}
+    <div class="admin-content">
+        {% include 'admin/topbar.html' %}
+
+        <div class="dashboard-welcome">
+            <h2>Welcome back, {{ session.get('user_name', 'Admin') }} 👋</h2>
+            <p>Here's your school management overview for today.</p>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="dashboard-cards">
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-3">
+                    <div class="dashboard-card">
+                        <div class="card-icon blue"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="card-content">
+                            <a href="{{ url_for('admin_bp.manage_teachers_page') }}" >
+                            <h6>Total Teachers</h6>
+                            <h3>{{ total_teachers }}</h3>
+                            <p>Active faculty members</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="dashboard-card">
+                        <div class="card-icon green"><i class="fa-solid fa-user-graduate"></i></div>
+                        <div class="card-content">
+                            <a href="{{ url_for('admin_bp.manage_students_page') }}">
+                            <h6>Total Students</h6>
+                            <h3>{{ total_students }}</h3>
+                            <p>Enrolled students</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="dashboard-card">
+                        <div class="card-icon orange"><i class="fa-solid fa-school"></i></div>
+                        <div class="card-content">
+                            <a href="{{ url_for('admin_bp.manage_classes_page') }}">
+                            <h6>Total Classes</h6>
+                            <h3>{{ total_classes }}</h3>
+                            <p>Active classes</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <div class="dashboard-card">
+                        <div class="card-icon purple"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="card-content">
+                            <a href="{{ url_for('admin_bp.manage_subjects_page') }}">
+                            <h6>Total Subjects</h6>
+                            <h3>{{ total_subjects }}</h3>
+                            <p>Subjects offered</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-section">
+            <div class="section-header"><h2>Quick Actions</h2></div>
+            <div class="row g-3">
+                <div class="col-md-6 col-xl-3">
+                    <a href="{{ url_for('admin_bp.manage_teachers_page') }}" class="action-card">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <h5>Add Teacher</h5>
+                        <p>Register new faculty member</p>
+                    </a>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <a href="{{ url_for('admin_bp.manage_students_page') }}" class="action-card">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <h5>Add Student</h5>
+                        <p>Enroll a new student</p>
+                    </a>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <a href="{{ url_for('admin_bp.manage_subjects_page') }}" class="action-card">
+                        <i class="fa-solid fa-book"></i>
+                        <h5>Add Subject</h5>
+                        <p>Create a new subject</p>
+                    </a>
+                </div>
+                <div class="col-md-6 col-xl-3">
+                    <a href="{{ url_for('admin_bp.assign_teachers_page') }}" class="action-card">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <h5>Assign Teacher</h5>
+                        <p>Map teachers to classes</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script>
+const PAGE_SIZE = parseInt("{{ page_size }}");
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin/main.js') }}"></script>
+</body>
+</html>

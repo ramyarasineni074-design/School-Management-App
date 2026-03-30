@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Faculty - SchoolApp</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/common/style.css') }}">
+</head>
+<body>
+{% include 'common/navbar.html' %}
+<div class="site-wrapper">
+
+    <section class="page-banner">
+        <div class="container">
+            <div class="page-banner-content text-center">
+                <span class="section-badge">Our Faculty</span>
+                <h1 class="page-title">Meet Our Dedicated Teaching Team</h1>
+                <p class="page-text">Our faculty members are committed to helping students learn, grow, and succeed every day.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faculty-intro-section section-spacing">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-badge">Experienced Teachers</span>
+                <h2 class="section-title">Guiding Students with Knowledge and Care</h2>
+                <p class="section-text">Our qualified and supportive teachers help students build strong academic foundations and develop the confidence to succeed.</p>
+            </div>
+
+            {% if teachers %}
+            <div class="row g-4">
+                {% for t in teachers %}
+                <div class="col-sm-6 col-lg-4">
+                    <div class="teacher-card">
+                        <div class="teacher-image-wrapper">
+                            {% if t.photo %}
+                                <img src="/static/uploads/{{ t.photo }}" alt="{{ t.name }}" class="teacher-image">
+                            {% else %}
+                                {% set img_idx = (loop.index0 % 3) + 1 %}
+                                <img src="{{ url_for('static', filename='images/common/teacher-' + img_idx|string + '.jpg') }}" alt="{{ t.name }}" class="teacher-image">
+                            {% endif %}
+                        </div>
+                        <div class="teacher-content">
+                            <h5>{{ t.name }}</h5>
+                            <p class="teacher-subject">{{ t.qualification }}</p>
+                            <p class="teacher-description">{{ t.experience }} year{{ 's' if t.experience != 1 }} of teaching experience.</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="text-center py-5">
+                <div style="font-size:56px;color:var(--border);margin-bottom:16px"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h5 style="color:var(--muted)">Faculty details will appear here once teachers are added.</h5>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- What our faculty offers -->
+    <section class="why-choose-section section-spacing light-bg">
+        <div class="container">
+            <div class="section-heading text-center">
+                <span class="section-badge">Teaching Excellence</span>
+                <h2 class="section-title">What Our Faculty Offers</h2>
+                <p class="section-text">Our teachers do more than teach — they mentor, support, and inspire students every step of the way.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-book"></i></div>
+                        <h4>Subject Expertise</h4>
+                        <p>Well-qualified faculty with deep academic knowledge in their respective subjects.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-user-group"></i></div>
+                        <h4>Student Support</h4>
+                        <p>Individual guidance and motivation to help every student improve confidently.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h4>Practical Teaching</h4>
+                        <p>Engaging, example-based teaching methods that make concepts stick.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon mx-auto"><i class="fa-solid fa-award"></i></div>
+                        <h4>Commitment</h4>
+                        <p>Dedicated teachers focused on discipline, progress, and student wellbeing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box text-center">
+                <h2>Connect With Our School Community</h2>
+                <p>Learn more about our school, reach out through the contact page, or login to access your account.</p>
+                <a href="{{ url_for('common_bp.contact') }}" class="btn cta-btn">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    {% include 'common/footer.html' %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/common/main.js') }}"></script>
+</body>
+</html>

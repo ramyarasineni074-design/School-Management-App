@@ -1,0 +1,22 @@
+<nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand brand-logo" href="{{ url_for('common_bp.home') }}">
+            <span class="brand-icon"><i class="fa-solid fa-school"></i></span>
+            <span>SchoolApp</span>
+        </a>
+        <button class="navbar-toggler nav-toggle-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('common_bp.home') }}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('common_bp.about') }}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('common_bp.faculty') }}">Faculty</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('common_bp.contact') }}">Contact</a></li>
+                <li class="nav-item ms-lg-3">
+                    <a class="btn login-btn" href="{{ url_for('auth_bp.login') }}">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

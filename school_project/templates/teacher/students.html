@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Students - Teacher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/style.css') }}">
+</head>
+<body>
+<div class="admin-layout">
+    {% include 'teacher/sidebar.html' %}
+    <div class="admin-content">
+        {% include 'teacher/topbar.html' %}
+        <div class="content-grid">
+            <div class="content-card table-card">
+                <div class="section-header"><h2>My Students</h2></div>
+                <div class="table-responsive">
+                    <table class="table admin-table align-middle">
+                        <thead><tr>
+                            <th>#</th><th>Name</th><th>Email</th><th>Age</th>
+                            <th>Class</th><th>Parent</th><th>Actions</th>
+                        </tr></thead>
+                        <tbody>
+                        {% if students %}
+                            {% for s in students %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td><strong>{{ s.user.name }}</strong></td>
+                                <td>{{ s.user.email }}</td>
+                                <td>{{ s.age }}</td>
+                                <td>{{ s.class_rel.class_name if s.class_rel else '' }}</td>
+                                <td>{{ s.parent_name }}</td>
+                                <td>
+                                    <button class="btn-action btn-view view-student-btn"
+                                        data-name="{{ s.user.name }}"
+                                        data-email="{{ s.user.email }}"
+                                        data-age="{{ s.age }}"
+                                        data-gender="{{ s.gender }}"
+                                        data-class="{{ s.class_rel.class_name if s.class_rel else '' }}"
+                                        data-parent="{{ s.parent_name }}"
+                                        data-phone="{{ s.parent_phone }}"
+                                        data-address="{{ s.address }}">
+                                        <i class="fa-solid fa-eye"></i> View
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="7" class="text-center py-4" style="color:var(--muted)">No students found</td></tr>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="modal fade" id="viewStudentModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Student Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="viewStudentBody"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin/main.js') }}"></script>
+<script>
+document.querySelectorAll('.view-student-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const d = btn.dataset;
+        document.getElementById('viewStudentBody').innerHTML = `
+            <div class="detail-row"><span class="detail-label">Name</span><span class="detail-value">${d.name}</span></div>
+            <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">${d.email}</span></div>
+            <div class="detail-row"><span class="detail-label">Age</span><span class="detail-value">${d.age}</span></div>
+            <div class="detail-row"><span class="detail-label">Gender</span><span class="detail-value">${d.gender}</span></div>
+            <div class="detail-row"><span class="detail-label">Class</span><span class="detail-value">${d.class}</span></div>
+            <div class="detail-row"><span class="detail-label">Parent Name</span><span class="detail-value">${d.parent}</span></div>
+            <div class="detail-row"><span class="detail-label">Parent Phone</span><span class="detail-value">${d.phone}</span></div>
+            <div class="detail-row"><span class="detail-label">Address</span><span class="detail-value">${d.address}</span></div>`;
+        new bootstrap.Modal(document.getElementById('viewStudentModal')).show();
+    });
+});
+</script>
+</body>
+</html>

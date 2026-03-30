@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Requests - SchoolApp</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin/style.css') }}">
+</head>
+<body>
+<div class="admin-layout">
+    {% include 'admin/sidebar.html' %}
+    <div class="admin-content">
+        {% include 'admin/topbar.html' %}
+        <div class="content-grid">
+            <div class="content-card table-card">
+                <div class="section-header">
+                    <h2>Contact Requests</h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table admin-table align-middle">
+                        <thead><tr>
+                            <th>#</th><th>Name</th><th>Role</th><th>Email</th>
+                            <th>Subject</th><th>Status</th><th>Actions</th>
+                        </tr></thead>
+                        <tbody>
+                        {% if contacts %}
+                            {% for c in contacts %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ c.name }}</td>
+                                <td><span style="text-transform:capitalize">{{ c.role }}</span></td>
+                                <td>{{ c.email }}</td>
+                                <td>{{ c.subject[:40] }}{% if c.subject|length > 40 %}…{% endif %}</td>
+                                <td>
+                                    <span class="status-badge {{ c.status }}">
+                                        <i class="fa-solid fa-circle" style="font-size:7px"></i>
+                                        {{ c.status|capitalize }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-1 flex-wrap">
+                                        <button class="btn-action btn-view" onclick="viewContact({{ c.id }}, '{{ c.name|e }}', '{{ c.role|e }}', '{{ c.email|e }}', '{{ c.phone|e }}', '{{ c.subject|e }}', '{{ c.message|replace("'", "\\'") }}', '{{ c.status }}')">
+                                            <i class="fa-solid fa-eye"></i> View
+                                        </button>
+                                        {% if c.status == 'pending' %}
+                                        <button class="btn-action btn-approve" onclick="updateStatus({{ c.id }}, 'approved')">
+                                            <i class="fa-solid fa-check"></i> Approve
+                                        </button>
+                                        <button class="btn-action btn-reject" onclick="updateStatus({{ c.id }}, 'rejected')">
+                                            <i class="fa-solid fa-xmark"></i> Reject
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr><td colspan="7" class="text-center py-4" style="color:var(--muted)">No contact requests found</td></tr>
+                        {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-content-end mt-3">
+                    {% if total_pages > 1 %}
+                    <nav><ul class="pagination pagination-sm mb-0 flex-wrap">
+                        <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
+                            <a class="page-link" href="?page={{ current_page - 1 }}">&laquo;</a>
+                        </li>
+                        {% for p in range(1, total_pages + 1) %}
+                        <li class="page-item {% if p == current_page %}active{% endif %}">
+                            <a class="page-link" href="?page={{ p }}">{{ p }}</a>
+                        </li>
+                        {% endfor %}
+                        <li class="page-item {% if current_page == total_pages %}disabled{% endif %}">
+                            <a class="page-link" href="?page={{ current_page + 1 }}">&raquo;</a>
+                        </li>
+                    </ul></nav>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- VIEW CONTACT MODAL -->
+<div class="modal fade" id="viewContactModal" tabindex="-1">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Contact Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="viewContactBody"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const PAGE_SIZE = parseInt("{{ page_size }}");
+</script>
+<script src="{{ url_for('static', filename='js/admin/main.js') }}"></script>
+<script>
+function viewContact(id, name, role, email, phone, subject, message, status) {
+    const statusClass = status === 'approved' ? 'approved' : status === 'rejected' ? 'rejected' : 'pending';
+    document.getElementById('viewContactBody').innerHTML = `
+        <div class="detail-row"><span class="detail-label">Name</span><span class="detail-value">${name}</span></div>
+        <div class="detail-row"><span class="detail-label">Role</span><span class="detail-value" style="text-transform:capitalize">${role}</span></div>
+        <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">${email}</span></div>
+        <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-value">${phone}</span></div>
+        <div class="detail-row"><span class="detail-label">Subject</span><span class="detail-value">${subject}</span></div>
+        <div class="detail-row"><span class="detail-label">Message</span><span class="detail-value">${message}</span></div>
+        <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value"><span class="status-badge ${statusClass}">${status.charAt(0).toUpperCase()+status.slice(1)}</span></span></div>
+    `;
+    new bootstrap.Modal(document.getElementById('viewContactModal')).show();
+}
+
+async function updateStatus(id, newStatus) {
+    if (!confirm(`Are you sure you want to ${newStatus} this request?`)) return;
+    try {
+        const fd = new FormData();
+        fd.append('status', newStatus);
+        const res = await fetch(`/admin/contacts/update-status/${id}`, { method: 'POST', body: fd });
+        const result = await res.json();
+        if (result.success) { location.reload(); }
+        else { alert(result.message || 'Failed'); }
+    } catch(e) { alert('Error updating status'); }
+}
+</script>
+</body>
+</html>

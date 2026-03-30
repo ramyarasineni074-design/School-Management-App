@@ -1,0 +1,17 @@
+<div class="admin-topbar">
+    <div class="topbar-left">
+        <button type="button" class="menu-toggle-btn" id="openSidebarBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+            <h1 class="page-title">{{ page_title }}</h1>
+            <p class="page-subtitle">{{ page_subtitle }}</p>
+        </div>
+    </div>
+    <div class="topbar-right">
+        <div class="admin-profile">
+            <i class="fa-solid fa-user-circle"></i>
+            <span>{{ session.get('user_name', 'Admin') }}</span>
+        </div>
+    </div>
+</div>

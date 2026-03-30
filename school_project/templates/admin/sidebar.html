@@ -1,0 +1,29 @@
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+        <a href="{{ url_for('admin_bp.admin_dashboard') }}" class="sidebar-brand">
+            <span class="s-icon"><i class="fa-solid fa-school"></i></span>
+            <span>SchoolApp</span>
+        </a>
+        <button type="button" class="sidebar-toggle d-lg-none" id="closeSidebarBtn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a href="{{ url_for('admin_bp.admin_dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">
+            <i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a></li>
+        <li><a href="{{ url_for('admin_bp.manage_teachers_page') }}" class="{% if active_page == 'teachers' %}active{% endif %}">
+            <i class="fa-solid fa-chalkboard-user"></i><span>Teachers</span></a></li>
+        <li><a href="{{ url_for('admin_bp.manage_students_page') }}" class="{% if active_page == 'students' %}active{% endif %}">
+            <i class="fa-solid fa-user-graduate"></i><span>Students</span></a></li>
+        <li><a href="{{ url_for('admin_bp.manage_classes_page') }}" class="{% if active_page == 'classes' %}active{% endif %}">
+            <i class="fa-solid fa-school"></i><span>Classes</span></a></li>
+        <li><a href="{{ url_for('admin_bp.manage_subjects_page') }}" class="{% if active_page == 'subjects' %}active{% endif %}">
+            <i class="fa-solid fa-book-open"></i><span>Subjects</span></a></li>
+        <li><a href="{{ url_for('admin_bp.assign_teachers_page') }}" class="{% if active_page == 'assignments' %}active{% endif %}">
+            <i class="fa-solid fa-diagram-project"></i><span>Assignments</span></a></li>
+        <li><a href="{{ url_for('admin_bp.admin_contacts') }}" class="{% if active_page == 'contacts' %}active{% endif %}">
+            <i class="fa-solid fa-envelope"></i><span>Contact Requests</span></a></li>
+        <li><a href="{{ url_for('auth_bp.logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+    </ul>
+</aside>

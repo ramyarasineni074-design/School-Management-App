@@ -1,0 +1,23 @@
+<aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-header">
+        <a href="{{ url_for('teacher_bp.teacher_dashboard') }}" class="sidebar-brand">
+            <span class="s-icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+            <span>Teacher Panel</span>
+        </a>
+        <button type="button" class="sidebar-toggle d-lg-none" id="closeSidebarBtn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <ul class="sidebar-menu">
+        <li><a href="{{ url_for('teacher_bp.teacher_dashboard') }}" class="{% if active_page == 'dashboard' %}active{% endif %}">
+            <i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a></li>
+        <li><a href="{{ url_for('teacher_bp.teacher_students_page') }}" class="{% if active_page == 'students' %}active{% endif %}">
+            <i class="fa-solid fa-users"></i><span>My Students</span></a></li>
+        <li><a href="{{ url_for('teacher_bp.teacher_marks_page') }}" class="{% if active_page == 'marks' %}active{% endif %}">
+            <i class="fa-solid fa-pen-to-square"></i><span>Manage Marks</span></a></li>
+        <li><a href="{{ url_for('teacher_bp.teacher_profile_page') }}" class="{% if active_page == 'profile' %}active{% endif %}">
+            <i class="fa-solid fa-user"></i><span>My Profile</span></a></li>
+        <li><a href="{{ url_for('auth_bp.logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a></li>
+    </ul>
+</aside>
